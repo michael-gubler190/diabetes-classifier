@@ -15,6 +15,16 @@ def load_data(filepath="diabetes_data.csv"):
     X = diabetes_data.drop(columns=["Outcome"])
     y = diabetes_data["Outcome"]
 
+    glucose_mean = X["Glucose"].mean()
+    blood_pressure_mean = X["BloodPressure"].mean()
+    skin_thickness_mean = X["SkinThickness"].mean()
+    bmi_mean = X["BMI"].mean()
+
+    X.loc[X["Glucose"] == 0, "Glucose"] = glucose_mean
+    X.loc[X["BloodPressure"] == 0, "BloodPressure"] = blood_pressure_mean
+    X.loc[X["SkinThickness"] == 0, "SkinThickness"] = skin_thickness_mean
+    X.loc[X["BMI"] == 0, "BMI"] = bmi_mean
+
     return X, y
 
 
